@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Deletion - Micscape</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .deletion-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .deletion-form {
+            margin-top: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn-submit {
+            background-color: #6c63ff;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-submit:hover {
+            background-color: #5a52d3;
+        }
+        
+        .note-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #6c63ff;
+            padding: 1rem;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">Micscape</div>
+                <button class="menu-toggle" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+                    <a href="terms-conditions.html" class="nav-link">Terms & Conditions</a>
+                    <a href="account-deletion.html" class="nav-link active">Account Deletion</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.micscape" class="cta-button">Download Now</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="deletion-container">
+        <h1>Account Deletion Request</h1>
+        <p>To request deletion of your Micscape account and associated data, please fill out the form below. Our team will process your request within 30 days.</p>
+        
+        <div class="note-box">
+            <p><strong>Note:</strong> Account deletion is permanent and cannot be undone. This will remove all your data from our servers, including:</p>
+            <ul>
+                <li>Your profile information</li>
+                <li>Uploaded music and media</li>
+                <li>Collaboration history</li>
+                <li>Account preferences</li>
+            </ul>
+        </div>
+        
+        <form class="deletion-form" id="deletionForm">
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="reason">Reason for Deletion (Optional)</label>
+                <select id="reason" class="form-control">
+                    <option value="">Select a reason...</option>
+                    <option value="privacy">Privacy concerns</option>
+                    <option value="unused">I don't use the app anymore</option>
+                    <option value="alternative">Found a better alternative</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Additional Information (Optional)</label>
+                <textarea id="message" class="form-control" placeholder="Please provide any additional details about your request"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-check">
+                    <input type="checkbox" id="confirm" class="form-check-input" required>
+                    <label for="confirm" class="form-check-label">
+                        I understand that this action is permanent and all my data will be deleted.
+                    </label>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-submit">Submit Deletion Request</button>
+        </form>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Micscape</div>
+            <p>© 2025 Micscape. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <a href="https://play.google.com/store/apps/details?id=com.micscape" class="cta-button">
+                <i class="fab fa-google-play"></i> Download on Google Play
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handler
+        document.getElementById('deletionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // In a real implementation, you would send this data to your server
+            alert('Your account deletion request has been received. We will process it within 30 days.');
+            this.reset();
+        });
+        
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>
